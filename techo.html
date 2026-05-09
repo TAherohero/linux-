@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dream Chaser 工作室</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        /* 全局配色 */
+        :root {
+            --primary: #0077FF;
+            --secondary: #00C6FF;
+            --dark: #0F172A;
+            --light: #F8FAFC;
+            --gray: #64748B;
+            --card-bg: #FFFFFF;
+            --shadow: 0 10px 30px rgba(0, 119, 255, 0.1);
+        }
+
+        body {
+            background-color: var(--light);
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        /* 导航栏 */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            z-index: 1000;
+            padding: 0 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 70px;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 35px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            font-size: 16px;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* 搜索框样式 */
+        .search-container {
+            position: relative;
+        }
+
+        .search-box {
+            display: flex;
+            align-items: center;
+            background: var(--light);
+            border-radius: 50px;
+            padding: 8px 15px;
+            border: 1px solid #E2E8F0;
+            transition: all 0.3s ease;
+        }
+
+        .search-box:focus-within {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(0, 119, 255, 0.1);
+        }
+
+        .search-box input {
+            border: none;
+            outline: none;
+            background: transparent;
+            width: 180px;
+            font-size: 14px;
+            color: var(--dark);
+        }
+
+        .search-box input::placeholder {
+            color: var(--gray);
+        }
+
+        .search-box button {
+            border: none;
+            outline: none;
+            background: transparent;
+            cursor: pointer;
+            color: var(--primary);
+            font-size: 16px;
+        }
+
+        /* 搜索结果下拉框 */
+        .search-results {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            width: 100%;
+            background: var(--card-bg);
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            margin-top: 10px;
+            max-height: 400px;
+            overflow-y: auto;
+            display: none;
+            z-index: 1001;
+        }
+
+        .search-results.show {
+            display: block;
+        }
+
+        .search-result-item {
+            padding: 12px 15px;
+            border-bottom: 1px solid #F1F5F9;
+            cursor: pointer;
+            transition: background 0.2s ease;
+        }
+
+        .search-result-item:last-child {
+            border-bottom: none;
+            border-radius: 0 0 10px 10px;
+        }
+
+        .search-result-item:first-child {
+            border-radius: 10px 10px 0 0;
+        }
+
+        .search-result-item:hover {
+            background: rgba(0, 119, 255, 0.05);
+        }
+
+        .result-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--dark);
+            margin-bottom: 3px;
+        }
+
+        .result-desc {
+            font-size: 12px;
+            color: var(--gray);
+        }
+
+        .highlight {
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .no-results {
+            padding: 20px;
+            text-align: center;
+            color: var(--gray);
+            font-size: 14px;
+        }
+
+        /* 轮播图容器 */
+        .carousel-container {
+            margin-top: 70px;
+            width: 100%;
+            height: 550px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* CSS 轮播图核心 */
+        .carousel-slides {
+            display: flex;
+            width: 400%;
+            height: 100%;
+            animation: slide 16s infinite ease-in-out;
+        }
+
+        .carousel-slide {
+            width: 25%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+
+        /* 真实可访问的轮播图图片 */
+        .carousel-slide:nth-child(1) {
+            background-image: url('https://picsum.photos/id/1/1920/1080');
+        }
+        .carousel-slide:nth-child(2) {
+            background-image: url('https://picsum.photos/id/2/1920/1080');
+        }
+        .carousel-slide:nth-child(3) {
+            background-image: url('https://picsum.photos/id/3/1920/1080');
+        }
+        .carousel-slide:nth-child(4) {
+            background-image: url('https://picsum.photos/id/4/1920/1080');
+        }
+
+        .carousel-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(15, 23, 42, 0.5);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            text-align: center;
+            padding: 0 10%;
+        }
+
+        .carousel-overlay h1 {
+            font-size: 48px;
+            margin-bottom: 15px;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .carousel-overlay p {
+            font-size: 20px;
+            max-width: 800px;
+            text-shadow: 0 1px 5px rgba(0, 0, 0, 0.3);
+        }
+
+        /* 轮播图动画 */
+        @keyframes slide {
+            0%, 20% { transform: translateX(0%); }
+            25%, 45% { transform: translateX(-25%); }
+            50%, 70% { transform: translateX(-50%); }
+            75%, 95% { transform: translateX(-75%); }
+            100% { transform: translateX(0%); }
+        }
+
+        /* 轮播图指示器 */
+        .carousel-indicators {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 12px;
+        }
+
+        .indicator {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.5);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .indicator.active {
+            background: white;
+            transform: scale(1.2);
+        }
+
+        /* 内容区域 */
+        .content-section {
+            padding: 80px 10%;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 36px;
+            margin-bottom: 60px;
+            color: var(--dark);
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            border-radius: 2px;
+        }
+
+        /* 四个板块网格布局 - 可点击链接 */
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 40px;
+        }
+
+        .grid-card-link {
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+
+        .grid-card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: var(--shadow);
+            transition: all 0.4s ease;
+            text-align: center;
+            border-top: 4px solid transparent;
+            cursor: pointer;
+        }
+
+        .grid-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 119, 255, 0.15);
+            border-top-color: var(--primary);
+        }
+
+        .grid-card-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 25px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 36px;
+            color: white;
+        }
+
+        .grid-card h3 {
+            font-size: 24px;
+            margin-bottom: 15px;
+            color: var(--dark);
+        }
+
+        .grid-card p {
+            font-size: 16px;
+            color: var(--gray);
+            line-height: 1.8;
+        }
+
+        /* 页脚 */
+        footer {
+            background: var(--dark);
+            color: white;
+            text-align: center;
+            padding: 30px 0;
+            margin-top: 50px;
+        }
+
+        /* 响应式设计 */
+        @media (max-width: 992px) {
+            .nav-links {
+                gap: 20px;
+            }
+            .search-box input {
+                width: 120px;
+            }
+            .carousel-container {
+                height: 450px;
+            }
+            .carousel-overlay h1 {
+                font-size: 36px;
+            }
+            .carousel-overlay p {
+                font-size: 16px;
+            }
+            .grid-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                height: auto;
+                padding: 15px 5%;
+                gap: 15px;
+            }
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            .carousel-container {
+                margin-top: 120px;
+                height: 350px;
+            }
+            .carousel-overlay h1 {
+                font-size: 28px;
+            }
+            .content-section {
+                padding: 60px 5%;
+            }
+            .section-title {
+                font-size: 28px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="navbar">
+        <div class="logo">Dream Chaser</div>
+        <ul class="nav-links">
+            <li><a href="index.html">首页</a></li>
+            <li><a href="#intro">简介</a></li>
+            <li><a href="team.html">团队成员</a></li>
+            <li><a href="#join">加入我们</a></li>
+            <li><a href="software.html">软件</a></li>
+            <li><a href="hardware.html">硬件</a></li>
+        </ul>
+        <!-- 搜索容器（包含搜索框和搜索结果） -->
+        <div class="search-container">
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="搜索内容...">
+                <button id="searchButton">🔍</button>
+            </div>
+            <!-- 搜索结果下拉框 -->
+            <div class="search-results" id="searchResults"></div>
+        </div>
+    </nav>
+
+    <!-- CSS 轮播图 - 四张图片自动切换 -->
+    <div class="carousel-container" id="home">
+        <div class="carousel-slides">
+            <div class="carousel-slide">
+                <div class="carousel-overlay">
+                    <h1>Dream Chaser 工作室</h1>
+                    <p>追逐技术梦想，创造无限可能</p>
+                </div>
+            </div>
+            <div class="carousel-slide">
+                <div class="carousel-overlay">
+                    <h1>全栈技术开发</h1>
+                    <p>从前端到后端，从软件到硬件，一站式解决方案</p>
+                </div>
+            </div>
+            <div class="carousel-slide">
+                <div class="carousel-overlay">
+                    <h1>嵌入式创新</h1>
+                    <p>深耕 STM32、Linux 等底层技术，打造硬核产品</p>
+                </div>
+            </div>
+            <div class="carousel-slide">
+                <div class="carousel-overlay">
+                    <h1>期待你的加入</h1>
+                    <p>汇聚湖湘英才，共筑科技未来</p>
+                </div>
+            </div>
+        </div>
+        <!-- 轮播图指示器 -->
+        <div class="carousel-indicators">
+            <span class="indicator active"></span>
+            <span class="indicator"></span>
+            <span class="indicator"></span>
+            <span class="indicator"></span>
+        </div>
+    </div>
+
+    <!-- 四个核心板块 - 点击跳转到对应页面 -->
+    <section class="content-section" id="intro">
+        <h2 class="section-title">核心实力</h2>
+        <div class="grid-container">
+            <!-- 软件技术 - 点击跳转到 software.html -->
+            <a href="software.html" class="grid-card-link">
+                <div class="grid-card">
+                    <div class="grid-card-icon">💻</div>
+                    <h3>软件技术</h3>
+                    <p>精通 HTML/CSS/JS、Python FastAPI、Linux 运维、Nginx 部署等全栈技术，具备高并发、高可用系统的开发与维护能力。</p>
+                </div>
+            </a>
+            <!-- 硬件实力 - 点击跳转到 hardware.html -->
+            <a href="hardware.html" class="grid-card-link">
+                <div class="grid-card">
+                    <div class="grid-card-icon">🔧</div>
+                    <h3>硬件实力</h3>
+                    <p>深耕 STM32 HAL/标准库开发、W25Q64 Flash、OLED 屏、ZWD361 舵机等模块驱动，具备硬件容错设计与调试经验。</p>
+                </div>
+            </a>
+            <!-- 项目介绍 - 点击跳转到 project.html -->
+            <a href="project.html" class="grid-card-link">
+                <div class="grid-card">
+                    <div class="grid-card-icon">🚀</div>
+                    <h3>项目介绍</h3>
+                    <p>已完成多个嵌入式与 Web 全栈项目，包括工作室官网、智能小车、数据采集系统等，部分项目已投入实际使用。</p>
+                </div>
+            </a>
+            <!-- 成员介绍 - 点击跳转到 team.html -->
+            <a href="team.html" class="grid-card-link">
+                <div class="grid-card">
+                    <div class="grid-card-icon">👥</div>
+                    <h3>成员介绍</h3>
+                    <p>团队由湖南科技大学信息学院大一至大三学生组成，涵盖管理部、运营部、开发部，分工明确，协作高效。</p>
+                </div>
+            </a>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer>
+        <p>© 2026 Dream Chaser 工作室 版权所有</p>
+    </footer>
+
+    <script>
+        // ==================== 完整搜索功能实现 ====================
+        // 1. 定义搜索数据（点击跳转到对应独立页面）
+        const searchData = [
+            { title: "软件技术", desc: "HTML/CSS/JS、Python FastAPI、Linux 运维、Nginx 部署", url: "software.html" },
+            { title: "硬件实力", desc: "STM32 HAL/标准库、W25Q64 Flash、OLED 屏、舵机驱动", url: "hardware.html" },
+            { title: "项目介绍", desc: "工作室官网、智能小车、数据采集系统、嵌入式项目", url: "projects.html" },
+            { title: "成员介绍", desc: "湖南科技大学、管理部、运营部、开发部、学生团队", url: "members.html" },
+            { title: "全栈开发", desc: "前端后端、软件硬件、一站式解决方案", url: "index.html" },
+            { title: "嵌入式创新", desc: "STM32、Linux、底层技术、硬核产品", url: "index.html" },
+            { title: "加入我们", desc: "湖湘英才、科技未来、团队招聘", url: "apply.html" }
+        ];
+
+        // 2. 获取 DOM 元素
+        const searchInput = document.getElementById('searchInput');
+        const searchResults = document.getElementById('searchResults');
+        const searchButton = document.getElementById('searchButton');
+
+        // 3. 关键词高亮函数
+        function highlightText(text, keyword) {
+            if (!keyword) return text;
+            const regex = new RegExp(`(${keyword})`, 'gi');
+            return text.replace(regex, '<span class="highlight">$1</span>');
+        }
+
+        // 4. 执行搜索函数
+        function performSearch(keyword) {
+            if (!keyword.trim()) {
+                searchResults.classList.remove('show');
+                return;
+            }
+
+            const results = searchData.filter(item => 
+                item.title.toLowerCase().includes(keyword.toLowerCase()) ||
+                item.desc.toLowerCase().includes(keyword.toLowerCase())
+            );
+
+            if (results.length === 0) {
+                searchResults.innerHTML = '<div class="no-results">未找到相关内容</div>';
+            } else {
+                searchResults.innerHTML = results.map(item => `
+                    <div class="search-result-item" data-url="${item.url}">
+                        <div class="result-title">${highlightText(item.title, keyword)}</div>
+                        <div class="result-desc">${highlightText(item.desc, keyword)}</div>
+                    </div>
+                `).join('');
+            }
+
+            searchResults.classList.add('show');
+        }
+
+        // 5. 绑定所有搜索事件
+        // 输入时实时搜索
+        searchInput.addEventListener('input', (e) => {
+            performSearch(e.target.value);
+        });
+
+        // 点击搜索按钮
+        searchButton.addEventListener('click', () => {
+            performSearch(searchInput.value);
+        });
+
+        // 回车键搜索
+        searchInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                performSearch(searchInput.value);
+            }
+        });
+
+        // 点击搜索结果跳转
+        searchResults.addEventListener('click', (e) => {
+            const item = e.target.closest('.search-result-item');
+            if (item) {
+                const url = item.dataset.url;
+                searchResults.classList.remove('show');
+                searchInput.value = '';
+                // 跳转到对应页面
+                window.location.href = url;
+            }
+        });
+
+        // 点击页面其他地方关闭搜索结果
+        document.addEventListener('click', (e) => {
+            if (!e.target.closest('.search-container')) {
+                searchResults.classList.remove('show');
+            }
+        });
+
+        // ==================== 轮播图功能 ====================
+        const indicators = document.querySelectorAll('.indicator');
+        const totalSlides = 4;
+        let currentSlide = 0;
+
+        // 自动同步指示器
+        setInterval(() => {
+            indicators[currentSlide].classList.remove('active');
+            currentSlide = (currentSlide + 1) % totalSlides;
+            indicators[currentSlide].classList.add('active');
+        }, 4000);
+
+        // 点击指示器切换图片
+        indicators.forEach((indicator, index) => {
+            indicator.addEventListener('click', () => {
+                const slides = document.querySelector('.carousel-slides');
+                slides.style.animation = 'none';
+                slides.offsetHeight;
+                slides.style.transform = `translateX(${-index * 25}%)`;
+                currentSlide = index;
+                indicators.forEach(ind => ind.classList.remove('active'));
+                indicators[currentSlide].classList.add('active');
+                setTimeout(() => {
+                    slides.style.animation = `slide 16s infinite ease-in-out ${(4 - index) * 4}s`;
+                }, 100);
+            });
+        });
+
+        // ==================== 平滑滚动 ====================
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
+

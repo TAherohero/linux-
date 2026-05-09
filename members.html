@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dream.Chaser 工作室 | 成员介绍 & 留言墙</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Microsoft YaHei", sans-serif;
+        }
+
+        body {
+            background: #000212;
+            min-height: 100vh;
+            overflow-x: hidden;
+            color: #fff;
+        }
+
+        /* 星空粒子背景 */
+        #starBg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 60px 20px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .main-title {
+            text-align: center;
+            font-size: 46px;
+            background: linear-gradient(90deg,#00d8ff,#6a6aff,#ff4a95);
+            -webkit-background-clip: text;
+            color: transparent;
+            margin-bottom: 10px;
+            text-shadow: 0 0 30px #00d8ff55;
+        }
+
+        .sub-tip {
+            text-align: center;
+            color: #aaa;
+            margin-bottom: 60px;
+            font-size: 17px;
+        }
+
+        /* 成员卡片布局 */
+        .member-wrap {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            justify-content: center;
+            margin-bottom: 80px;
+        }
+
+        .member-card {
+            width: 260px;
+            background: rgba(255,255,255,0.05);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(0,216,255,0.2);
+            border-radius: 20px;
+            padding: 30px 20px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .member-card:hover {
+            transform: translateY(-8px);
+            border-color: #00d8ff;
+            box-shadow: 0 0 25px #00d8ff44;
+        }
+
+        .avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            margin: 0 auto 15px;
+            background: linear-gradient(45deg,#00d8ff,#6a6aff);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            font-weight: bold;
+        }
+
+        .m-name {
+            font-size: 22px;
+            margin-bottom: 6px;
+        }
+
+        .m-job {
+            color: #00d8ff;
+            font-size: 14px;
+            margin-bottom: 12px;
+        }
+
+        .m-desc {
+            color: #ccc;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        /* 留言区域 */
+        .msg-section {
+            background: rgba(255,255,255,0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 20px;
+            padding: 40px;
+        }
+
+        .msg-title {
+            text-align: center;
+            font-size: 28px;
+            color: #6a6aff;
+            margin-bottom: 30px;
+        }
+
+        .input-box {
+            margin-bottom: 20px;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 15px;
+            background: rgba(0,0,0,0.3);
+            border: 1px solid rgba(0,216,255,0.3);
+            border-radius: 12px;
+            color: #fff;
+            font-size: 15px;
+            outline: none;
+        }
+
+        input:focus, textarea:focus {
+            border-color: #00d8ff;
+            box-shadow: 0 0 10px #00d8ff33;
+        }
+
+        textarea {
+            height: 120px;
+            resize: none;
+        }
+
+        .submit-btn {
+            padding: 12px 35px;
+            background: linear-gradient(90deg,#00d8ff,#6a6aff);
+            border: none;
+            border-radius: 10px;
+            color: #fff;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .submit-btn:hover {
+            transform: scale(1.03);
+            box-shadow: 0 0 15px #6a6aff44;
+        }
+
+        /* 留言列表 */
+        .msg-list {
+            margin-top: 40px;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        .msg-item {
+            padding: 15px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            margin-bottom: 10px;
+            border-radius: 10px;
+            background: rgba(255,255,255,0.03);
+        }
+
+        .msg-author {
+            color: #00d8ff;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .msg-content {
+            color: #ddd;
+            font-size: 14px;
+        }
+
+        /* 滚动条美化 */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #00d8ff55;
+            border-radius: 3px;
+        }
+    </style>
+</head>
+<body>
+    <!-- 炫酷星空背景画布 -->
+    <canvas id="starBg"></canvas>
+
+    <div class="container">
+        <h1 class="main-title">Dream.Chaser 逐梦工作室</h1>
+        <p class="sub-tip">嵌入式射击类项目 · 成员介绍 & 留言墙</p>
+
+        <!-- 项目成员卡片 -->
+        <div class="member-wrap">
+            <div class="member-card">
+                <div class="avatar">队</div>
+                <h3 class="m-name">队长</h3>
+                <p class="m-job">项目总负责人 / 嵌入式架构</p>
+                <p class="m-desc">负责整体项目架构、STM32底层驱动、射击系统方案设计。</p>
+            </div>
+
+            <div class="member-card">
+                <div class="avatar">开</div>
+                <h3 class="m-name">开发组员</h3>
+                <p class="m-job">硬件开发 / 算法实现</p>
+                <p class="m-desc">负责传感器适配、弹道解算、硬件电路调试与功能开发。</p>
+            </div>
+
+            <div class="member-card">
+                <div class="avatar">设</div>
+                <h3 class="m-name">设计组员</h3>
+                <p class="m-job">界面设计 / 前端开发</p>
+                <p class="m-desc">负责项目页面设计、可视化界面、交互效果与官网搭建。</p>
+            </div>
+
+            <div class="member-card">
+                <div class="avatar">测</div>
+                <h3 class="m-name">测试组员</h3>
+                <p class="m-job">功能测试 / 项目优化</p>
+                <p class="m-desc">负责系统稳定性测试、bug修复、性能调优与文档整理。</p>
+            </div>
+        </div>
+
+        <!-- 成员留言区域 -->
+        <div class="msg-section">
+            <h2 class="msg-title">成员专属留言墙</h2>
+            <div class="input-box">
+                <input type="text" id="nickName" placeholder="请输入你的姓名/成员昵称">
+            </div>
+            <div class="input-box">
+                <textarea id="msgText" placeholder="写下工作心得、项目感悟、想说的话..."></textarea>
+            </div>
+            <button class="submit-btn" onclick="sendMessage()">提交留言</button>
+
+            <!-- 留言展示列表 -->
+            <div class="msg-list" id="msgList"></div>
+        </div>
+    </div>
+
+    <script>
+        // 炫酷星空背景
+        const canvas = document.getElementById('starBg');
+        const ctx = canvas.getContext('2d');
+        let w, h;
+        let stars = [];
+        const starNum = 800;
+
+        function resizeCanvas() {
+            w = canvas.width = window.innerWidth;
+            h = canvas.height = window.innerHeight;
+        }
+        resizeCanvas();
+        window.addEventListener('resize', resizeCanvas);
+
+        // 生成星星
+        for(let i = 0; i < starNum; i++){
+            stars.push({
+                x: Math.random() * w,
+                y: Math.random() * h,
+                r: Math.random() * 1.2,
+                speed: Math.random() * 0.25,
+                opacity: Math.random()
+            });
+        }
+
+        function drawStar(){
+            ctx.clearRect(0,0,w,h);
+            ctx.fillStyle = '#fff';
+            for(let i=0; i<stars.length; i++){
+                let s = stars[i];
+                ctx.globalAlpha = s.opacity;
+                ctx.beginPath();
+                ctx.arc(s.x, s.y, s.r, 0, Math.PI*2);
+                ctx.fill();
+                s.y += s.speed;
+                if(s.y > h){
+                    s.y = 0;
+                    s.x = Math.random() * w;
+                }
+            }
+            requestAnimationFrame(drawStar);
+        }
+        drawStar();
+
+        // 留言功能 本地存储
+        let msgData = JSON.parse(localStorage.getItem('studioMsg')) || [];
+
+        // 渲染留言
+        function renderMsg(){
+            const list = document.getElementById('msgList');
+            list.innerHTML = '';
+            msgData.forEach(item => {
+                list.innerHTML += `
+                    <div class="msg-item">
+                        <div class="msg-author">${item.name}</div>
+                        <div class="msg-content">${item.content}</div>
+                    </div>
+                `;
+            });
+        }
+
+        // 提交留言
+        function sendMessage(){
+            let name = document.getElementById('nickName').value.trim();
+            let content = document.getElementById('msgText').value.trim();
+            if(!name || !content){
+                alert('昵称和留言内容不能为空！');
+                return;
+            }
+            msgData.unshift({name, content});
+            localStorage.setItem('studioMsg', JSON.stringify(msgData));
+            renderMsg();
+            // 清空输入框
+            document.getElementById('nickName').value = '';
+            document.getElementById('msgText').value = '';
+        }
+
+        // 页面加载渲染留言
+        window.onload = renderMsg;
+    </script>
+</body>
+</html>
+

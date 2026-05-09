@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>个人介绍</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Microsoft Yahei", sans-serif;
+        }
+        body {
+            background: transparent;
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+        /* 星空背景 */
+        #stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #020418;
+            z-index: -1;
+        }
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+        /* 顶部返回按钮 */
+        .back-btn {
+            display: inline-block;
+            padding: 10px 24px;
+            background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(255,255,255,0.15);
+            color: #38bdf8;
+            border-radius: 8px;
+            text-decoration: none;
+            margin-bottom: 30px;
+            transition: 0.3s;
+        }
+        .back-btn:hover {
+            background: rgba(56,189,248,0.15);
+            border-color: #38bdf8;
+        }
+        /* 通用卡片样式 */
+        .card {
+            background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(255,255,255,0.15);
+            border-radius: 20px;
+            padding: 35px;
+            color: #fff;
+            margin-bottom: 30px;
+            backdrop-filter: blur(10px);
+            transition: 0.3s;
+        }
+        .card:hover {
+            border-color: #38bdf8;
+            box-shadow: 0 8px 30px rgba(56,189,248,0.15);
+        }
+        .card h2 {
+            color: #38bdf8;
+            margin-bottom: 20px;
+            font-size: 24px;
+            border-left: 4px solid #38bdf8;
+            padding-left: 12px;
+        }
+        .card p {
+            color: #eee;
+            line-height: 1.8;
+            font-size: 16px;
+            margin-bottom: 10px;
+        }
+        /* 头部个人信息 */
+        .head-card {
+            text-align: center;
+        }
+        .head-card .job {
+            font-size: 18px;
+            color: #38bdf8;
+            letter-spacing: 2px;
+        }
+    </style>
+</head>
+<body>
+    <!-- 星空背景 -->
+    <canvas id="stars"></canvas>
+
+    <div class="container">
+        <!-- 返回首页按钮 -->
+        <a href="/" class="back-btn">← 返回首页</a>
+
+        <!-- 头部信息 -->
+        <div class="card head-card">
+            <p class="job">DREAM.CHASER 工作室 · 核心管理层</p>
+        </div>
+
+        <!-- 性格介绍 -->
+
+        <!-- 项目经历 -->
+        <div class="card">
+            <h2>专业班级</h2>
+            <p>欢迎每一位加入工作室的学弟学妹！在这里，你拥有自由成长、大胆尝试、不断进步的平台。大学是提升自我、沉淀能力的黄金时期，希望你们能够珍惜平台资源，保持热爱、保持初心。</p>
+            <p>不用害怕零基础、不用畏惧失误，所有大佬都是从新人一步步成长起来的。遇到不懂的问题大胆提问，主动学习、主动交流、主动实践，在一次次尝试中积累经验、突破自我。</p>
+            <p>希望你们在这里不仅能学到技术、提升能力，更能收获志同道合的伙伴，养成自律、坚持、拼搏的好习惯。脚踏实地，稳步前行，未来的你们一定会闪闪发光！</p>
+        </div>
+
+        <!-- 未来展望 -->
+        <div class="card">
+            <h2>联系方式</h2>
+            <p>未来，我会继续深耕团队管理工作，持续优化工作室管理制度、完善部门架构、规范工作流程，让工作室的运行更加系统化、规范化、高效化。</p>
+            <p>我会重点关注新人培养与团队建设，搭建更完善的学习体系与成长机制，助力每一位成员快速成长。同时积极统筹各类项目与活动，加强各部门协作，提升工作室整体凝聚力与综合实力。</p>
+            <p>希望通过持续的优化与深耕，让工作室成为全员成长、共同进步、持续输出价值的优质平台，带领团队稳步发展、不断突破，创造更多可能性。</p>
+        </div>
+<div class="card">
+            <h2>个人项目介绍</h2>
+            <p>在工作室发展期间，我全程参与并协助统筹工作室官网搭建、团队架构整改、部门制度优化等核心项目。负责团队人员统筹、部门分工、日常考勤管理、活动策划组织等管理类工作，保障工作室日常稳定运行。</p>
+            <p>参与多期工作室招新活动策划与落地，负责报名信息统计、人员筛选、岗位分配、新人对接等全流程工作，有效完善了工作室人才储备体系。同时协助完成工作室内部培训规划、学习资源整理、团队氛围建设等工作，积累了
+丰富的团队管理、活动统筹、人员协调经验。</p>
+            <p>长期跟进工作室各类项目进度，协调各部门配合工作，解决团队日常运行中的各类问题，保障各项工作有序、高效落地。</p>
+        </div>
+
+
+    </div>
+
+    <!-- 星空背景动画 -->
+    <script>
+        const canvas = document.getElementById('stars');
+        const ctx = canvas.getContext('2d');
+        let w = canvas.width = window.innerWidth;
+        let h = canvas.height = window.innerHeight;
+        let stars = [];
+
+        for (let i = 0; i < 700; i++) {
+            stars.push({
+                x: Math.random() * w,
+                y: Math.random() * h,
+                r: Math.random() * 1.2,
+                alpha: Math.random(),
+                speed: Math.random() * 0.25
+            });
+        }
+
+        function draw() {
+            ctx.clearRect(0, 0, w, h);
+            ctx.fillStyle = '#fff';
+            stars.forEach(s => {
+                ctx.globalAlpha = s.alpha;
+                ctx.beginPath();
+                ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+                ctx.fill();
+                s.y += s.speed;
+                if (s.y > h) s.y = 0;
+            });
+            requestAnimationFrame(draw);
+        }
+
+        window.onresize = () => {
+            w = canvas.width = window.innerWidth;
+            h = canvas.height = window.innerHeight;
+        };
+        draw();
+    </script>
+</body>
+</html>
+

@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>报名</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Microsoft Yahei", sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        /* 星空背景 */
+        #starCanvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #00051a;
+            z-index: -1;
+        }
+
+        /* 顶部大字 */
+        .top-title {
+            font-size: 48px;
+            color: #ffffff;
+            letter-spacing: 6px;
+            margin-bottom: 50px;
+            text-shadow: 0 0 15px #63b8ff;
+        }
+
+        /* 表单容器 */
+        .form-box {
+            background: rgba(255, 255, 255, 0.08);
+            padding: 40px 50px;
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+        }
+
+        label {
+            color: #fff;
+            font-size: 16px;
+        }
+
+        input, textarea {
+            width: 320px;
+            padding: 12px;
+            margin: 8px 0 20px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 8px;
+            color: #fff;
+            outline: none;
+        }
+
+        textarea {
+            height: 120px;
+            resize: none;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #409eff;
+            border: none;
+            border-radius: 8px;
+            color: #fff;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #337ecc;
+        }
+    </style>
+</head>
+<body>
+    <!-- 星空背景画布 -->
+    <canvas id="starCanvas"></canvas>
+
+    <!-- 顶部大字 -->
+    <div class="top-title">I HAVE A DREAM</div>
+
+    <!-- 原表单完全没变，依旧匹配你的后端 -->
+    <div class="form-box">
+        <form action="/api/apply" method="post">
+            <label>姓名：</label>
+            <input type="text" name="name" required><br>
+
+            <label>联系方式：</label>
+            <input type="text" name="contact" required><br>
+
+            <label>申请理由：</label>
+            <textarea name="reason" required></textarea><br>
+
+            <button type="submit">提交报名</button>
+        </form>
+    </div>
+
+    <!-- 星空动画JS -->
+    <script>
+        const canvas = document.getElementById('starCanvas');
+        const ctx = canvas.getContext('2d');
+        let w = canvas.width = window.innerWidth;
+        let h = canvas.height = window.innerHeight;
+        let stars = [];
+        const starNum = 800;
+
+        for(let i = 0; i < starNum; i++){
+            stars.push({
+                x: Math.random() * w,
+                y: Math.random() * h,
+                r: Math.random() * 1.2,
+                speed: Math.random() * 0.2,
+                alpha: Math.random()
+            });
+        }
+
+        function drawStars(){
+            ctx.clearRect(0, 0, w, h);
+            ctx.fillStyle = '#fff';
+            stars.forEach(s => {
+                ctx.globalAlpha = s.alpha;
+                ctx.beginPath();
+                ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+                ctx.fill();
+                s.y += s.speed;
+                if(s.y > h){
+                    s.y = 0;
+                    s.x = Math.random() * w;
+                }
+            });
+            requestAnimationFrame(drawStars);
+        }
+
+        window.addEventListener('resize', ()=>{
+            w = canvas.width = window.innerWidth;
+            h = canvas.height = window.innerHeight;
+        });
+
+        drawStars();
+    </script>
+</body>
+</html>
+

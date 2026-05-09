@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>xxx组长 - 个人介绍</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Microsoft Yahei", sans-serif;
+        }
+        body {
+            background: transparent;
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+        #stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #020418;
+            z-index: -1;
+        }
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+        .back-btn {
+            display: inline-block;
+            padding: 10px 24px;
+            background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(255,255,255,0.15);
+            color: #38bdf8;
+            border-radius: 8px;
+            text-decoration: none;
+            margin-bottom: 30px;
+            transition: 0.3s;
+        }
+        .back-btn:hover {
+            background: rgba(56,189,248,0.15);
+            border-color: #38bdf8;
+        }
+        .card {
+            background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(255,255,255,0.15);
+            border-radius: 20px;
+            padding: 35px;
+            color: #fff;
+            margin-bottom: 30px;
+            backdrop-filter: blur(10px);
+            transition: 0.3s;
+        }
+        .card:hover {
+            border-color: #38bdf8;
+            box-shadow: 0 8px 30px rgba(56,189,248,0.15);
+        }
+        .card h2 {
+            color: #38bdf8;
+            margin-bottom: 20px;
+            font-size: 24px;
+            border-left: 4px solid #38bdf8;
+            padding-left: 12px;
+        }
+        .card p {
+            color: #eee;
+            line-height: 1.8;
+            font-size: 16px;
+            margin-bottom: 10px;
+        }
+        .head-card {
+            text-align: center;
+        }
+        .head-card .job {
+            font-size: 18px;
+            color: #38bdf8;
+            letter-spacing: 2px;
+        }
+    </style>
+</head>
+<body>
+    <canvas id="stars"></canvas>
+    <div class="container">
+        <a href="/" class="back-btn">← 返回首页</a>
+        <div class="card head-card">
+            <p class="job">DREAM.CHASER 工作室 · 组长</p>
+        </div>
+        <div class="card">
+            <h2>专业班级</h2>
+            <p>亲爱的学弟学妹们，欢迎加入我们的大家庭！技术的成长从无捷径，但永远有迹可循。不用因为零基础而自卑，每一位技术大佬都是从懵懂新人一步步积累成长起来的。</p>
+            <p>希望大家能够保持学习的热情，沉下心来深耕基础，敢于提问、敢于尝试、敢于实践。学习路上难免遇到困难与瓶颈，不要轻言放弃，坚持积累、稳步沉淀，一定会看到自己的进步。愿大家在工作室学有所获、学有所成，收获成长与挚友。</p>
+        </div>
+        <div class="card">
+            <h2>联系方式</h2>
+            <p>未来我会持续深耕培训工作，不断优化工作室培训体系，完善学习资源库，优化教学方式，让新人学习更加高效、轻松、系统化。持续打磨自身技术与教学能力，提升课程质量，为团队输出更优质的培训内容。</p>
+            <p>我会持续关注每一位新人的学习状态，针对性开展指导帮扶，助力新人快速突破零基础、掌握核心技能。同时积极配合团队各项建设工作，打造更浓厚的学习氛围，助力工作室整体技术实力稳步提升。</p>
+        </div>
+  <div class="card">
+            <h2>个人项目经历</h2>
+            <p>入驻工作室以来，我长期负责部门技术培训、新人教学、学习资源整理等核心工作。参与制定工作室新人培训计划，梳理系统化的学习路线，整理各类入门学习资料、教程文档，为工作室新人学习提供充足的资源支撑。</p>
+            <p>多次主讲工作室内部技术培训课程，针对零基础新人开展入门教学，耐心解答成员学习疑问，跟踪新人学习进度，针对性解决大家学习过程中遇到的难点问题。协助负责人优化培训体系，完善培训流程，积累了丰富的教学讲
+解、新人培育、课程统筹经验。</p>
+        </div>
+
+    </div>
+    <script>
+        const canvas = document.getElementById('stars');
+        const ctx = canvas.getContext('2d');
+        let w = canvas.width = window.innerWidth;
+        let h = canvas.height = window.innerHeight;
+        let stars = [];
+        for (let i = 0; i < 700; i++) {
+            stars.push({x: Math.random() * w,y: Math.random() * h,r: Math.random() * 1.2,alpha: Math.random(),speed: Math.random() * 0.25});
+        }
+        function draw() {
+            ctx.clearRect(0, 0, w, h);
+            ctx.fillStyle = '#fff';
+            stars.forEach(s => {
+                ctx.globalAlpha = s.alpha;
+                ctx.beginPath();
+                ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+                ctx.fill();
+                s.y += s.speed;
+                if (s.y > h) s.y = 0;
+            });
+            requestAnimationFrame(draw);
+        }
+        window.onresize = () => {w = canvas.width = window.innerWidth;h = canvas.height = window.innerHeight;};
+        draw();
+    </script>
+</body>
+</html>
+

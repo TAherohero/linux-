@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dream.Chaser 首页</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Microsoft Yahei", sans-serif;
+        }   
+        body {  
+            background-color: transparent;
+            display: flex;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }       
+            
+        /* 星空背景画布 */
+        #stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #020418;
+            z-index: -1;
+        }
+    
+        /* 左侧侧边栏 */
+        .sidebar {
+            width: 80px;
+            background-color: #fff;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px 0;
+            box-shadow: -2px 0 10px rgba(0,0,0,0.05);
+            position: fixed;
+        }
+        .sidebar-logo {
+            color: #007bff;
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 40px;
+            text-align: center;
+            line-height: 1.2;
+        }
+        .nav-btn-form {
+            width: 100%;
+        }
+        .nav-btn {
+            display: block;
+            width: 100%;
+            background: none;
+            border: none;
+            padding: 14px 0;
+            cursor: pointer;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+        .nav-btn:hover {
+            background: #f0f7ff;
+            color: #007bff;
+        }
+
+        /* 主内容区 */
+        .main-content {
+            flex: 1;
+            padding: 60px;
+            margin-left: 80px;
+        }
+
+        /* 顶部大型技术博客模块 */
+        .blog-top-card {
+            width: 100%;
+            max-width: 1200px;
+            height: 280px;
+            margin: 0 auto 60px;
+            background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(255,255,255,0.15);
+            border-radius: 24px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            cursor: pointer;
+            transition: 0.3s ease;
+        }
+        .blog-top-card:hover {
+            border-color: #38bdf8;
+            transform: translateY(-6px);
+            box-shadow: 0 12px 40px rgba(56, 189, 248, 0.2);
+            background: rgba(255,255,255,0.1);
+        }
+        .blog-icon {
+            font-size: 60px;
+            margin-bottom: 20px;
+        }
+        .blog-title {
+            font-size: 36px;
+            font-weight: bold;
+            margin-bottom: 12px;
+            color: #38bdf8;
+        }
+        .blog-desc {
+            font-size: 16px;
+            color: #ccc;
+            letter-spacing: 1px;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        .section-title h1 {
+            font-size: 32px;
+            color: #fff;
+            margin-bottom: 10px;
+        }
+        .section-title p {
+            color: #ccc;
+            font-size: 14px;
+        }
+
+        /* 部门管理 10席位网格布局 */
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 20px;
+            max-width: 1200px;
+            margin: 0 auto 60px;
+        }
+        .team-card {
+            background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(255,255,255,0.15);
+            border-radius: 16px;
+            padding: 20px 10px;
+            text-align: center;
+            color: #fff;
+            transition: 0.3s;
+        }
+        .team-card:hover {
+            border-color: rgba(0, 123, 255, 0.5);
+            transform: translateY(-5px);
+            box-shadow: 0 8px 24px rgba(0,123,255,0.1);
+        }
+        .team-card.link-card {
+            cursor: pointer;
+        }
+        .team-card.dempty {
+            opacity: 0.4;
+        }
+        .team-post {
+            font-size: 14px;
+            color: #38bdf8;
+            margin-bottom: 8px;
+        }
+        .team-name {
+            font-size: 16px;
+            font-weight: bold;
+        }
+
+        /* 咨询卡片布局 */
+        .card-grid {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 40px 0 80px;
+        }
+        .card-btn {
+            width: 320px;
+            height: 180px;
+            background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(255,255,255,0.15);
+            border-radius: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .card-btn:hover {
+            border-color: rgba(0, 123, 255, 0.5);
+            transform: translateY(-5px);
+            box-shadow: 0 8px 24px rgba(0,123,255,0.1);
+        }
+        .card-icon {
+            font-size: 42px;
+            margin-bottom: 16px;
+        }
+        .card-title {
+            font-size: 20px;
+            margin-bottom: 8px;
+        }
+        .card-desc {
+            font-size: 14px;
+            color: #ccc;
+        }
+
+        /* 加入我们表单样式 */
+        .join-form-box {
+            width: 100%;
+            max-width: 550px;
+            margin: 0 auto;
+            background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(255,255,255,0.15);
+            border-radius: 20px;
+            padding: 40px;
+            backdrop-filter: blur(10px);
+            transition: 0.3s ease;
+        }
+        .join-form-box:hover {
+            border-color: rgba(0, 123, 255, 0.5);
+            box-shadow: 0 0 30px rgba(0, 123, 255, 0.15);
+        }
+        .form-item {
+            margin-bottom: 25px;
+        }
+        .form-item label {
+            display: block;
+            color: #fff;
+            font-size: 16px;
+            margin-bottom: 10px;
+            padding-left: 5px;
+        }
+        .form-item input,
+        .form-item textarea {
+            width: 100%;
+            padding: 14px 18px;
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 12px;
+            color: #fff;
+            font-size: 15px;
+            outline: none;
+            transition: 0.3s;
+        }
+        .form-item input:focus,
+        .form-item textarea:focus {
+            border-color: #007bff;
+            background: rgba(255,255,255,0.12);
+        }
+        .form-item textarea {
+            resize: none;
+            min-height: 120px;
+            line-height: 1.8;
+        }
+        .submit-btn {
+            width: 100%;
+            padding: 15px;
+            background: #007bff;
+            color: #fff;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .submit-btn:hover {
+            background: #005fc4;
+            box-shadow: 0 8px 20px rgba(0,123,255,0.3);
+        }
+    </style>
+</head>
+
+<body>
+    <!-- 星空点点背景 -->
+    <canvas id="stars"></canvas>
+
+    <!-- 左侧导航 -->
+    <div class="sidebar">
+        <div class="sidebar-logo">Dream<br>Chaser</div>
+        <div class="nav-btn-form">
+            <form action="/api/navigate" method="post">
+                <input type="hidden" name="nav_id" value="home">
+                <button class="nav-btn">首页</button>
+            </form>
+            <form action="/api/navigate" method="post">
+                <input type="hidden" name="nav_id" value="intro">
+                <button class="nav-btn">简介</button>
+            </form>
+            <form action="/api/navigate" method="post">
+                <input type="hidden" name="nav_id" value="members">
+                <button class="nav-btn">团队成员</button>
+            </form>
+            <form action="/api/navigate" method="post">
+                <input type="hidden" name="nav_id" value="join">
+                <button class="nav-btn">加入我们</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="main-content">
+        <!-- 最顶部 大型技术博客模块 跳转 /techo -->
+        <div class="blog-top-card" onclick="location.href='/techo'">
+            <div class="blog-icon">📚</div>
+            <div class="blog-title">技术博客</div>
+            <div class="blog-desc">TECH BLOG | 技术分享 · 学习笔记 · 经验沉淀</div>
+        </div>
+
+        <div class="section-title">
+            <h1>部门架构 · 核心管理层</h1>
+            <p>/// DEPARTMENT MANAGEMENT | 10个席位 · 架构完整 ///</p>
+        </div>
+
+        <!-- 10个席位：4负责人点击跳转 /manager -->
+        <div class="team-grid">
+            <div class="team-card link-card" onclick="location.href='/manager'">
+                <div class="team-post">管理部负责人</div>
+                <div class="team-name">待定</div>
+            </div>
+            <div class="team-card link-card" onclick="location.href='/manager1'">
+                <div class="team-post">培训部负责人</div>
+                <div class="team-name">待定</div>
+            </div>
+            <div class="team-card link-card" onclick="location.href='/manager2'">
+                <div class="team-post">开发部负责人</div>
+                <div class="team-name">待定</div>
+            </div>
+            <div class="team-card link-card" onclick="location.href='/manager3'">
+                <div class="team-post">运营部负责人</div>
+                <div class="team-name">待定</div>
+            </div>
+
+            <div class="team-card dempty">
+                <div class="team-post">备用席位</div>
+                <div class="team-name">空缺</div>
+            </div>
+              <div class="team-card link-card" onclick="location.href='/manager4'">
+
+                <div class="team-post">小组负责人</div>
+                <div class="team-name">空缺</div>
+            </div>
+              <div class="team-card link-card" onclick="location.href='/manager5'">
+
+                <div class="team-post">小组负责人</div>
+                <div class="team-name">空缺</div>
+            </div>
+<div class="team-card link-card" onclick="location.href='/manager6'">
+               <div class="team-post">小组负责人</div>
+                <div class="team-name">空缺</div>
+            </div>
+  <div class="team-card link-card" onclick="location.href='/manager7'">
+
+                <div class="team-post">小组负责人</div>
+                <div class="team-name">空缺</div>
+            </div>
+            <div class="team-card dempty">
+                <div class="team-post">备用席位</div>
+                <div class="team-name">空缺</div>
+            </div>
+        </div>
+
+        <!-- 咨询服务卡片 -->
+        <div class="card-grid">
+            <form action="/chat" method="get">
+                <input type="hidden" name="card_index" value="2">
+                <button type="submit" class="card-btn">
+                    <div class="card-icon">👥</div>
+                    <div class="card-title">咨询服务</div>
+                    <div class="card-desc">在线沟通 · 快速响应 · 专业解答</div>
+                </button>
+            </form>
+        </div>
+
+        <!-- 加入我们报名表单 -->
+        <div class="join-form-box">
+            <form action="/api/apply" method="post">
+                <div class="form-item">
+                    <label>👤 你的姓名</label>
+                    <input type="text" name="name" placeholder="请输入你的姓名" required>
+                </div>
+                <div class="form-item">
+                    <label>📞 联系方式</label>
+                    <input type="text" name="contact" placeholder="请输入手机号/QQ/微信" required>
+                </div>
+                <div class="form-item">
+                    <label>💡 加入理由 / 擅长技术</label>
+                    <textarea name="reason" placeholder="介绍自己、擅长方向、为什么加入工作室" required></textarea>
+                </div>
+                <button class="submit-btn" type="submit">提交报名</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- 星空动画 -->
+    <script>
+        const canvas = document.getElementById('stars');
+        const ctx = canvas.getContext('2d');
+        let w = canvas.width = window.innerWidth;
+        let h = canvas.height = window.innerHeight;
+        let stars = [];
+
+        for (let i = 0; i < 700; i++) {
+            stars.push({
+                x: Math.random() * w,
+                y: Math.random() * h,
+                r: Math.random() * 1.2,
+                alpha: Math.random(),
+                speed: Math.random() * 0.25
+            });
+        }
+
+        function draw() {
+            ctx.clearRect(0, 0, w, h);
+            ctx.fillStyle = '#fff';
+            stars.forEach(s => {
+                ctx.globalAlpha = s.alpha;
+                ctx.beginPath();
+                ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+                ctx.fill();
+                s.y += s.speed;
+                if (s.y > h) s.y = 0;
+            });
+            requestAnimationFrame(draw);
+        }
+
+        window.onresize = () => {
+            w = canvas.width = window.innerWidth;
+            h = canvas.height = window.innerHeight;
+        };
+
+        draw();
+    </script>
+</body>
+</html>
+

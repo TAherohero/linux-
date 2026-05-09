@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>硬件产品 - Dream Chaser 工作室</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #F59E0B;
+            --secondary: #EF4444;
+            --dark: #1F2937;
+            --light: #F9FAFB;
+            --gray: #6B7280;
+            --card-bg: #FFFFFF;
+            --shadow: 0 10px 30px rgba(245, 158, 11, 0.1);
+        }
+
+        body {
+            background-color: var(--light);
+            color: var(--dark);
+        }
+
+        /* 导航栏 */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            z-index: 1000;
+            padding: 0 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 70px;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 35px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            font-size: 16px;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: var(--primary);
+        }
+
+        .search-box {
+            display: flex;
+            align-items: center;
+            background: var(--light);
+            border-radius: 50px;
+            padding: 8px 15px;
+            border: 1px solid #E5E7EB;
+        }
+
+        .search-box input {
+            border: none;
+            outline: none;
+            background: transparent;
+            width: 180px;
+            font-size: 14px;
+        }
+
+        .search-box button {
+            border: none;
+            background: transparent;
+            cursor: pointer;
+            color: var(--primary);
+            font-size: 16px;
+        }
+
+        /* 页面头部 */
+        .page-header {
+            margin-top: 70px;
+            padding: 80px 10% 60px;
+            text-align: center;
+            background: linear-gradient(135deg, rgba(245, 158, 11, 0.05), rgba(239, 68, 68, 0.05));
+        }
+
+        .page-header h1 {
+            font-size: 42px;
+            margin-bottom: 15px;
+            color: var(--dark);
+        }
+
+        .page-header p {
+            font-size: 18px;
+            color: var(--gray);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* 硬件产品轮播 */
+        .hardware-carousel {
+            padding: 0 10% 60px;
+        }
+
+        .carousel-container {
+            width: 100%;
+            height: 450px;
+            overflow: hidden;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            position: relative;
+        }
+
+        .carousel-slides {
+            display: flex;
+            width: 300%;
+            height: 100%;
+            animation: hardwareSlide 12s infinite ease-in-out;
+        }
+
+        .carousel-slide {
+            width: 33.333%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .carousel-slide:nth-child(1) {
+            background-image: url('https://picsum.photos/id/160/1200/800');
+        }
+        .carousel-slide:nth-child(2) {
+            background-image: url('https://picsum.photos/id/119/1200/800');
+        }
+        .carousel-slide:nth-child(3) {
+            background-image: url('https://picsum.photos/id/201/1200/800');
+        }
+
+        @keyframes hardwareSlide {
+            0%, 30% { transform: translateX(0%); }
+            35%, 65% { transform: translateX(-33.333%); }
+            70%, 100% { transform: translateX(-66.666%); }
+        }
+
+        /* 硬件产品网格 */
+        .products-section {
+            padding: 0 10% 80px;
+        }
+
+        .section-title {
+            font-size: 32px;
+            margin-bottom: 40px;
+            text-align: center;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+            gap: 35px;
+        }
+
+        .product-card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: all 0.4s ease;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(245, 158, 11, 0.15);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 240px;
+            object-fit: cover;
+        }
+
+        .product-content {
+            padding: 28px;
+        }
+
+        .product-tag {
+            display: inline-block;
+            padding: 6px 14px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            color: white;
+            border-radius: 50px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .product-title {
+            font-size: 24px;
+            margin-bottom: 12px;
+            color: var(--dark);
+        }
+
+        .product-desc {
+            font-size: 15px;
+            color: var(--gray);
+            line-height: 1.6;
+            margin-bottom: 22px;
+        }
+
+        /* 硬件参数表格 */
+        .product-specs {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 25px;
+            font-size: 14px;
+        }
+
+        .product-specs th, .product-specs td {
+            padding: 10px 0;
+            border-bottom: 1px solid #F3F4F6;
+            text-align: left;
+        }
+
+        .product-specs th {
+            color: var(--dark);
+            font-weight: 600;
+            width: 35%;
+        }
+
+        .product-specs td {
+            color: var(--gray);
+        }
+
+        .product-buttons {
+            display: flex;
+            gap: 12px;
+        }
+
+        .btn {
+            padding: 11px 22px;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-primary {
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            color: white;
+        }
+
+        .btn-primary:hover {
+            opacity: 0.9;
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+
+        .btn-outline:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* 应用场景 */
+        .scenarios-section {
+            padding: 0 10% 80px;
+            background: var(--card-bg);
+            margin: 0 10%;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+        }
+
+        .scenarios-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            padding: 40px 0;
+        }
+
+        .scenario-item {
+            text-align: center;
+        }
+
+        .scenario-icon {
+            width: 70px;
+            height: 70px;
+            margin: 0 auto 20px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 32px;
+            color: white;
+        }
+
+        .scenario-title {
+            font-size: 18px;
+            margin-bottom: 10px;
+            color: var(--dark);
+        }
+
+        .scenario-desc {
+            font-size: 14px;
+            color: var(--gray);
+            line-height: 1.6;
+        }
+
+        /* 页脚 */
+        footer {
+            background: var(--dark);
+            color: white;
+            text-align: center;
+            padding: 30px 0;
+            margin-top: 60px;
+        }
+
+        /* 响应式 */
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                height: auto;
+                padding: 15px 5%;
+                gap: 15px;
+            }
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 20px;
+            }
+            .page-header {
+                padding: 60px 5% 40px;
+            }
+            .page-header h1 {
+                font-size: 32px;
+            }
+            .carousel-container {
+                height: 300px;
+            }
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+            .scenarios-section {
+                margin: 0 5%;
+                padding: 0 5%;
+            }
+            .scenarios-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="navbar">
+        <div class="logo">Dream Chaser</div>
+        <ul class="nav-links">
+            <li><a href="index.html">首页</a></li>
+            <li><a href="#intro">简介</a></li>
+            <li><a href="#team">团队成员</a></li>
+            <li><a href="#join">加入我们</a></li>
+            <li><a href="software.html">软件</a></li>
+            <li><a href="hardware.html" class="active">硬件</a></li>
+        </ul>
+        <div class="search-box">
+            <input type="text" placeholder="搜索硬件...">
+            <button>🔍</button>
+        </div>
+    </nav>
+
+    <!-- 页面头部 -->
+    <header class="page-header">
+        <h1>硬件产品</h1>
+        <p>从核心控制板到智能终端，我们提供自主研发的硬件产品，支持定制化开发</p>
+    </header>
+
+    <!-- 硬件产品轮播 -->
+    <section class="hardware-carousel">
+        <div class="carousel-container">
+            <div class="carousel-slides">
+                <div class="carousel-slide"></div>
+                <div class="carousel-slide"></div>
+                <div class="carousel-slide"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 硬件产品网格 -->
+    <section class="products-section">
+        <h2 class="section-title">核心产品</h2>
+        <div class="products-grid">
+            <!-- 产品1 -->
+            <div class="product-card">
+                <img src="https://picsum.photos/id/160/600/400" alt="STM32核心板" class="product-image">
+                <div class="product-content">
+                    <span class="product-tag">核心控制</span>
+                    <h3 class="product-title">DC-STM32F4 核心板</h3>
+                    <p class="product-desc">基于 STM32F407 开发的高性能核心板，集成 W25Q64 Flash、OLED 接口，支持多种传感器扩展，适用于工业控制、智能小车等场景。</p>
+                    <table class="product-specs">
+                        <tr>
+                            <th>主控芯片</th>
+                            <td>STM32F407ZGT6</td>
+                        </tr>
+                        <tr>
+                            <th>主频</th>
+                            <td>168 MHz</td>
+                        </tr>
+                        <tr>
+                            <th>存储</th>
+                            <td>1MB Flash + 192KB SRAM</td>
+                        </tr>
+                        <tr>
+                            <th>扩展存储</th>
+                            <td>W25Q64 (64Mbit)</td>
+                        </tr>
+                        <tr>
+                            <th>通信接口</th>
+                            <td>USART×6, SPI×3, I2C×3, CAN×2</td>
+                        </tr>
+                    </table>
+                    <div class="product-buttons">
+                        <button class="btn btn-primary">购买咨询</button>
+                        <button class="btn btn-outline">查看手册</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 产品2 -->
+            <div class="product-card">
+                <img src="https://picsum.photos/id/119/600/400" alt="智能小车套件" class="product-image">
+                <div class="product-content">
+                    <span class="product-tag">教育套件</span>
+                    <h3 class="product-title">DC-Car V2 智能小车套件</h3>
+                    <p class="product-desc">专为嵌入式学习设计的智能小车套件，集成 ZWD361 舵机、超声波模块、蓝牙通信，支持循迹、避障、遥控等功能，配套完整教程。</p>
+                    <table class="product-specs">
+                        <tr>
+                            <th>控制板</th>
+                            <td>DC-STM32F4 核心板</td>
+                        </tr>
+                        <tr>
+                            <th>电机</th>
+                            <td>直流减速电机 ×4</td>
+                        </tr>
+                        <tr>
+                            <th>舵机</th>
+                            <td>ZWD361 数字舵机 ×2</td>
+                        </tr>
+                        <tr>
+                            <th>传感器</th>
+                            <td>超声波、红外循迹、光敏</td>
+                        </tr>
+                        <tr>
+                            <th>通信方式</th>
+                            <td>蓝牙 5.0 + WiFi</td>
+                        </tr>
+                    </table>
+                    <div class="product-buttons">
+                        <button class="btn btn-primary">立即购买</button>
+                        <button class="btn btn-outline">学习教程</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 产品3 -->
+            <div class="product-card">
+                <img src="https://picsum.photos/id/201/600/400" alt="数据采集终端" class="product-image">
+                <div class="product-content">
+                    <span class="product-tag">工业终端</span>
+                    <h3 class="product-title">DC-DAQ V1 数据采集终端</h3>
+                    <p class="product-desc">工业级数据采集终端，支持多路模拟量、数字量采集，集成 OLED 显示屏、RS485 通信，适用于环境监测、设备状态监控等场景。</p>
+                    <table class="product-specs">
+                        <tr>
+                            <th>主控芯片</th>
+                            <td>STM32F103C8T6</td>
+                        </tr>
+                        <tr>
+                            <th>模拟量输入</th>
+                            <td>8路 12位 ADC</td>
+                        </tr>
+                        <tr>
+                            <th>数字量IO</th>
+                            <td>16路 (8入8出)</td>
+                        </tr>
+                        <tr>
+                            <th>显示</th>
+                            <td>0.96寸 OLED (128×64)</td>
+                        </tr>
+                        <tr>
+                            <th>通信接口</th>
+                            <td>RS485 + WiFi</td>
+                        </tr>
+                    </table>
+                    <div class="product-buttons">
+                        <button class="btn btn-primary">购买咨询</button>
+                        <button class="btn btn-outline">技术文档</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 应用场景 -->
+    <section class="scenarios-section">
+        <h2 class="section-title">应用场景</h2>
+        <div class="scenarios-grid">
+            <div class="scenario-item">
+                <div class="scenario-icon">🏭</div>
+                <h3 class="scenario-title">工业自动化</h3>
+                <p class="scenario-desc">为生产线提供数据采集、设备控制和状态监控解决方案，提升生产效率。</p>
+            </div>
+            <div class="scenario-item">
+                <div class="scenario-icon">🎓</div>
+                <h3 class="scenario-title">教育实训</h3>
+                <p class="scenario-desc">为高校和培训机构提供嵌入式学习套件，配套完整课程体系和实验指导。</p>
+            </div>
+            <div class="scenario-item">
+                <div class="scenario-icon">🌱</div>
+                <h3 class="scenario-title">智慧农业</h3>
+                <p class="scenario-desc">为农业种植提供环境监测、智能灌溉和作物生长数据分析服务。</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer>
+        <p>© 2026 Dream Chaser 工作室 版权所有</p>
+    </footer>
+</body>
+</html>
+
